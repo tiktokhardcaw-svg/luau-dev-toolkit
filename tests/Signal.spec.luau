@@ -86,10 +86,11 @@ describe("Signal", function()
 
 	it("keeps running other handlers when one errors", function()
 		local s = Signal.new()
-		local reported
+		local reported, reportedTrace
 		local original = Signal.onError
-		Signal.onError = function(message)
+		Signal.onError = function(message, traceback)
 			reported = message
+			reportedTrace = traceback
 		end
 		local ranAfter = false
 		s:Connect(function()
@@ -102,6 +103,7 @@ describe("Signal", function()
 		Signal.onError = original
 		expect(ranAfter).toBe(true)
 		expect(tostring(reported)).toContain("handler failed")
+		expect(type(reportedTrace)).toBe("string")
 	end)
 
 	it("lets a yielding handler not block the others", function()

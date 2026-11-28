@@ -31,8 +31,10 @@ describe("Scheduler.every", function()
 	it("keeps running after the job errors", function()
 		local original = Scheduler.onError
 		local errors = 0
-		Scheduler.onError = function()
+		local lastTrace
+		Scheduler.onError = function(_, traceback)
 			errors += 1
+			lastTrace = traceback
 		end
 		local calls = 0
 		local job = Scheduler.every(0.01, function()
@@ -44,6 +46,7 @@ describe("Scheduler.every", function()
 		Scheduler.onError = original
 		expect(calls >= 2).toBe(true)
 		expect(errors).toBe(calls)
+		expect(type(lastTrace)).toBe("string")
 	end)
 
 	it("can be cancelled from inside the job", function()

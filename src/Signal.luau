@@ -34,8 +34,11 @@ function Signal.onError(message: any, traceback: string)
 end
 
 local function runHandler(fn: (...any) -> (), ...: any)
-	local ok, message, traceback = xpcall(fn, function(err)
-		return err, debug.traceback(nil, 2)
+	-- xpcall keeps only the handler's first return value, so the traceback goes through an upvalue.
+	local traceback = ""
+	local ok, message = xpcall(fn, function(err)
+		traceback = debug.traceback(nil, 2)
+		return err
 	end, ...)
 	if not ok then
 		Signal.onError(message, traceback)
