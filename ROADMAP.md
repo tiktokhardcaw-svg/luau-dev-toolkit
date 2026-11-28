@@ -5,7 +5,8 @@ This is a plan, not a promise. Priorities can change based on feedback. Open an 
 ## 0.1.0: first release
 
 - [x] Core modules: Signal, Maid, Pool, Profiler, Scheduler, Validate, TableUtil, Logger, StateMachine, Cache
-- [x] Tests for every module, run in CI on Ubuntu and Windows
+- [x] Tests for every module
+- [ ] CI green on Ubuntu and Windows (workflow written, not yet run)
 - [x] API documentation
 - [ ] Tag `v0.1.0` and attach a built `.rbxm` to the GitHub release
 

@@ -216,6 +216,7 @@ local sm = StateMachine.new({
 | `sm:Destroy()` | Disconnects `Changed`. |
 
 Transition order is: old state's `exit`, then `State` is updated, then new state's `enter`, then `Changed`. Calling `Fire` from inside a hook raises an error. Firing from a `Changed` handler is allowed.
+If an `exit` or `enter` hook errors, `Fire` raises that error and `Changed` does not fire. `State` stays at the old state if `exit` failed, or is already the new state if `enter` failed.
 
 ## Cache
 

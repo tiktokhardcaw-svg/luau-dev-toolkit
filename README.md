@@ -2,7 +2,7 @@
 
 A collection of reusable Luau development utilities, performance tools and software components.
 
-The toolkit has ten small modules with no dependencies. Each one is a single file, documented and tested. They work in Roblox and in standalone Luau runtimes such as [Lune](https://github.com/lune-org/lune).
+The toolkit has ten small modules with no dependencies. Each one is a single file, documented and tested. They are written for Roblox and for standalone Luau runtimes such as [Lune](https://github.com/lune-org/lune). The automated test suite runs on Lune; running it inside Roblox is [on the roadmap](ROADMAP.md).
 
 | Module | What it does |
 | --- | --- |
@@ -37,9 +37,9 @@ Then map it in your `default.project.json`:
 }
 ```
 
-### Roblox (Studio only, no Rojo)
+### Roblox (model file)
 
-Build a model file and insert it into Studio (**Model > Import from File**, or drag it into the window):
+Build a model file with Rojo once, then insert it into any place in Studio (**Model > Import from File**, or drag it into the window):
 
 ```sh
 rojo build -o LuauDevToolkit.rbxm
@@ -193,7 +193,7 @@ stylua src tests       # format
 selene src tests       # lint
 ```
 
-CI runs the same checks on every push and pull request (`.github/workflows/ci.yml`).
+CI runs the same checks on pull requests and on pushes to `main` (`.github/workflows/ci.yml`).
 
 ## Contributing
 
